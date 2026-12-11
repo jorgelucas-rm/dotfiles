@@ -1,5 +1,8 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+# PATH antes de tudo: os plugins asdf e thefuck do Oh My Zsh precisam
+# encontrar o brew, o asdf e os shims já no carregamento.
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
@@ -70,19 +73,19 @@ ZSH_THEME=""
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
- plugins=(
+plugins=(
   # Native plugins
-	asdf
+  asdf
   copyfile
   docker
   docker-compose
-	git
+  git
   sudo
   thefuck
 
   # Web plugins
-	zsh-autosuggestions
-	zsh-syntax-highlighting
+  zsh-autosuggestions
+  zsh-syntax-highlighting
 
   # Custom plugins
   zsh-transient-prompt
@@ -119,13 +122,25 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-# asdf config 31/10/25
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-
-# thefuck config 18/11/2025
-eval $(thefuck --alias)
-
 # starship config 20/11/2025
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 eval "$(starship init zsh)"
 
-export PATH="$HOME/.local/bin:$PATH"
+# Trocar o tema do starship: starship theme <nome>
+# Sem nome, lista os temas disponíveis.
+starship() {
+  if [[ "$1" != theme ]]; then
+    command starship "$@"
+    return
+  fi
+
+  local dir="$HOME/.config/starship" name="${2%.toml}"
+  if [[ -z "$name" ]]; then
+    print -l "$dir"/*.toml(N:t:r) | grep -vx starship
+  elif [[ "$name" == starship || ! -f "$dir/$name.toml" ]]; then
+    print -u2 "starship: tema '$name' não encontrado em $dir"
+    return 1
+  else
+    ln -sfn "$name.toml" "$dir/starship.toml"
+  fi
+}

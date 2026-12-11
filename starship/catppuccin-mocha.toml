@@ -1,0 +1,187 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[](primary)\
+$os\
+$username\
+[](bg:secondary fg:primary)\
+$directory\
+[](bg:quaternary fg:secondary)\
+$git_branch\
+$git_status\
+[](fg:quaternary bg:tertiary)\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+$ruby\
+[](fg:tertiary bg:quinary)\
+$conda\
+$docker_context\
+[](fg:quinary bg:accent)\
+$time\
+[ ](fg:accent)\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = 'catppuccin_mocha'
+
+[os]
+disabled = false
+style = "bg:primary fg:text"
+
+[os.symbols]
+Windows = ""
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+Artix = "󰣇"
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+
+[username]
+show_always = true
+style_user = "bg:primary fg:text"
+style_root = "bg:primary fg:text"
+format = '[ $user]($style)'
+
+[directory]
+style = "bg:secondary fg:text"
+format = "[ $path]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"~" = " "
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:quaternary"
+format = '[[ $symbol $branch ](fg:text bg:quaternary)]($style)'
+
+[git_status]
+style = "bg:quaternary"
+format = '[[($all_status$ahead_behind )](fg:text bg:quaternary)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[c]
+symbol = " "
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[php]
+symbol = ""
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[java]
+symbol = " "
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[python]
+symbol = ""
+style = "bg:tertiary"
+format = '[[ $symbol( $version)(\(#$virtualenv\)) ](fg:text bg:tertiary)]($style)'
+
+[ruby]
+symbol = ""
+style = "bg:tertiary"
+format = '[[ $symbol( $version) ](fg:text bg:tertiary)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:quinary"
+format = '[[ $symbol( $context) ](fg:text bg:quinary)]($style)'
+
+[conda]
+symbol = "  "
+style = "fg:text bg:quinary"
+format = '[$symbol$environment ]($style)'
+ignore_base = false
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:accent"
+format = '[[  $time ](fg:text bg:accent)]($style)'
+
+[line_break]
+disabled = false
+
+add_newline = true
+
+
+[character]
+disabled = false
+success_symbol = '[❯](bold fg:tertiary)'
+error_symbol = '[❯](bold fg:primary)'
+vimcmd_symbol = '[❮](bold fg:tertiary)'
+vimcmd_replace_one_symbol = '[❮](bold fg:accent)'
+vimcmd_replace_symbol = '[❮](bold fg:accent)'
+vimcmd_visual_symbol = '[❮](bold fg:quaternary)'
+
+[cmd_duration]
+show_milliseconds = true
+format = " in $duration "
+style = "bg:accent"
+disabled = false
+show_notifications = true
+min_time_to_notify = 45000
+
+[palettes.catppuccin_mocha]
+primary = "#f38ba8"     # usuário, seta de erro
+secondary = "#fab387"   # diretório
+tertiary = "#a6e3a1"    # linguagens, seta de sucesso
+quaternary = "#f9e2af"  # git
+quinary = "#74c7ec"     # docker/conda
+accent = "#b4befe"      # hora
+text = "#11111b"        # texto
